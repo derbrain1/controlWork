@@ -7,7 +7,10 @@ import HabitBoardPresenter from './presenter/habit-board-presenter.js';
 
 const formContainer = document.querySelector('.container');
 
-const formAddHabitComponent = new FormAddHabitComponent();
+const formAddHabitComponent = new FormAddHabitComponent({ onClick: handleNewTaskButtonClick});
+function handleNewTaskButtonClick() {
+  habitBoardPresenter.createHabit();
+}
 render(formAddHabitComponent, formContainer);
 
 const habitFilterComponent = new HabitFilterComponent();
